@@ -961,9 +961,9 @@ h1,h2,h3{font-family:var(--display-font);font-weight:400}
   font-size:1rem;
   transform:rotate(6deg);
 }
-.about-panel .service-servers::before{content:"✧"}
-.about-panel .service-events::before{content:"♡"}
-.about-panel .service-farming::before{content:"✿"}
+.about-panel .service-servers::before{content:"\2727"}
+.about-panel .service-events::before{content:"\2661"}
+.about-panel .service-farming::before{content:"\273F"}
 .about-panel .service-card h3{
   padding-right:1.8rem;
   border:0;
@@ -1148,7 +1148,9 @@ footer img{border:0;background:transparent}
   .community-panel .host-list{grid-template-columns:1fr}
 }
 .join{
-  background-image:repeating-linear-gradient(90deg,#f7e1e6 0 22px,#fffaf4 22px 44px);
+  background-color:var(--pink-light);
+  background-image:linear-gradient(135deg,rgba(244,191,208,.44),rgba(252,231,237,.28) 52%,rgba(244,191,208,.44));
+  background-size:100% 100%;
 }
 @media(max-width:680px){
   .hero{min-height:0}
@@ -1166,10 +1168,22 @@ footer img{border:0;background:transparent}
   width:clamp(52px,6vw,72px);
   transform:rotate(8deg);
 }
+.hero-extra-drink{
+  top:25%;
+  left:3%;
+  width:clamp(54px,6vw,76px);
+  transform:rotate(-12deg);
+}
 .about-treat{
   bottom:-14px;
   left:10%;
   width:clamp(52px,6vw,70px);
+  transform:rotate(-8deg);
+}
+.about-cupcake{
+  top:-22px;
+  left:18px;
+  width:clamp(48px,5vw,64px);
   transform:rotate(-8deg);
 }
 .staff-charm{
@@ -1178,18 +1192,42 @@ footer img{border:0;background:transparent}
   width:clamp(58px,7vw,76px);
   transform:rotate(8deg);
 }
+.staff-teddy{
+  top:12px;
+  left:15px;
+  width:clamp(48px,5vw,64px);
+  transform:rotate(-9deg);
+}
+.community-donut{
+  top:-17px;
+  left:24px;
+  width:clamp(48px,5.5vw,66px);
+  transform:rotate(-9deg);
+}
 .join-sticker-flower{
   top:12%;
   right:5%;
   width:clamp(44px,6vw,64px);
   transform:rotate(12deg);
 }
+.join-sticker-wrapper{
+  bottom:8%;
+  left:4%;
+  width:clamp(56px,6vw,78px);
+  transform:rotate(-10deg);
+}
 @media(max-width:680px){
   .hero-extra-bunny{top:7%;bottom:auto;left:5%;width:48px}
   .hero-extra-charm{top:7%;right:4%;width:48px}
+  .hero-extra-drink{top:11%;left:1%;width:42px}
   .about-treat{left:4%;width:52px}
+  .about-cupcake{top:-20px;left:8px;width:46px}
   .staff-charm{right:6px;bottom:-12px;width:56px}
+  .staff-teddy{top:12px;left:8px;width:42px}
+  .community-donut{top:-15px;left:5px;width:42px}
   .join-sticker-flower{top:3%;right:1%;width:42px}
+  .join-sticker-wrapper{bottom:5%;left:0;width:44px}
+  .join{margin-top:1.25rem}
 }
 .staff-panel{
   isolation:isolate;
@@ -1342,13 +1380,13 @@ footer img{border:0;background:transparent}
 .support-main .support-panel{margin:0}
 .support-cta{
   display:flex;
-  width:min(100%,520px);
-  min-height:62px;
+  width:min(88%,480px);
+  min-height:56px;
   align-items:center;
   justify-content:center;
   gap:.7rem;
   margin:0 auto;
-  padding:.85rem 1.2rem;
+  padding:.75rem 1rem;
   border:1px solid rgba(189,113,133,.4);
   border-radius:999px;
   background:repeating-linear-gradient(90deg,#f8e8e8 0 18px,#fffaf4 18px 36px);
@@ -1359,22 +1397,23 @@ footer img{border:0;background:transparent}
   text-align:center;
   transition:transform .18s ease,box-shadow .18s ease;
 }
+.join + .support-cta{margin-top:2.5rem}
 .support-cta:hover{
   transform:translateY(-2px);
   box-shadow:0 8px 0 rgba(189,113,133,.14),0 15px 24px rgba(83,60,52,.09);
 }
 .support-cta-icon{
   display:grid;
-  flex:0 0 32px;
-  width:32px;
-  height:32px;
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
   place-items:center;
   border-radius:50%;
   background:rgba(255,255,255,.82);
   color:var(--pink-deep);
   font-size:1.1rem;
 }
-.support-cta-label{font-size:.98rem;font-weight:700}
+.support-cta-label{font-size:.95rem;font-weight:700}
 .support-cta-arrow{
   margin-left:auto;
   color:var(--pink-deep);
@@ -1385,12 +1424,48 @@ footer img{border:0;background:transparent}
   overflow:hidden;
   margin:1rem 0 0;
   padding:clamp(1.25rem,3vw,2.2rem);
-  border-color:#c99aa7;
+  border:2px solid #d3aeb8;
+  border-radius:26px;
   background:
-    radial-gradient(circle at 8% 12%,rgba(255,255,255,.9) 0 3px,transparent 4px) 0 0/28px 28px,
-    linear-gradient(145deg,#fff1f4,#fff9ef 55%,#f8edf5);
+    radial-gradient(circle,rgba(255,255,255,.96) 0 2px,transparent 2.8px) 0 0/24px 24px,
+    radial-gradient(circle at 18% 22%,rgba(232,169,185,.16) 0 28px,transparent 29px),
+    radial-gradient(circle at 82% 68%,rgba(247,236,213,.72) 0 38px,transparent 39px),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 14px,rgba(248,232,232,.42) 14px 28px),
+    linear-gradient(145deg,#fff4f6,#fffaf1 52%,#f8edf5);
+  box-shadow:0 10px 0 rgba(189,113,133,.10),0 18px 32px rgba(83,60,52,.07);
 }
-.support-kicker{text-align:center;color:var(--pink-deep);font-weight:700;letter-spacing:.08em}
+.support-panel::before{
+  position:absolute;
+  z-index:0;
+  top:0;
+  right:0;
+  left:0;
+  height:30px;
+  border:0;
+  background:
+    radial-gradient(circle at 15px 30px,var(--cream) 14px,transparent 14.8px) 0 0/30px 31px repeat-x,
+    repeating-linear-gradient(90deg,#f7dfe6 0 15px,#fffaf4 15px 30px);
+  content:"";
+  pointer-events:none;
+  transform:none;
+}
+.support-panel::after{
+  position:absolute;
+  z-index:0;
+  right:5%;
+  bottom:8px;
+  left:5%;
+  height:12px;
+  border-top:1px dashed rgba(189,113,133,.32);
+  content:"";
+  pointer-events:none;
+  transform:none;
+}
+.support-kicker{position:relative;z-index:2;text-align:center;color:var(--pink-deep);font-weight:700;letter-spacing:.08em}
+.support-decor{z-index:2;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(83,60,52,.12))}
+.support-decor-cake{right:4.5%;bottom:38px;width:58px;transform:rotate(8deg)}
+.support-decor-bunny{top:68px;left:-10px;width:64px;transform:rotate(-8deg)}
+.support-decor-candy{top:38%;left:-12px;width:48px;transform:rotate(-12deg)}
 .support-sticker{top:12px;right:16px;width:58px;transform:rotate(10deg)}
 .support-title{
   position:relative;
@@ -1401,9 +1476,11 @@ footer img{border:0;background:transparent}
   font-size:clamp(1.35rem,2.5vw,1.8rem);
   text-align:left;
 }
-.support-intro{max-width:650px;margin:0 auto 1.5rem;text-align:center;line-height:1.7}
+.support-intro{position:relative;z-index:2;max-width:650px;margin:0 auto 1.5rem;text-align:center;line-height:1.7}
 .support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;position:relative;z-index:1}
-.support-card{position:relative;overflow:hidden;padding:0;border:1px solid rgba(189,113,133,.35);border-radius:20px;background:rgba(255,255,255,.82);box-shadow:0 5px 14px rgba(83,60,52,.07)}
+.support-card{position:relative;overflow:hidden;padding:0;border:1px solid rgba(189,113,133,.35);border-radius:20px;background:rgba(255,255,255,.88);box-shadow:0 6px 14px rgba(83,60,52,.08),inset 0 0 0 3px rgba(255,250,244,.72)}
+.support-card:nth-child(2n){background:rgba(255,249,239,.92)}
+.support-card:nth-child(3n){background:rgba(255,245,247,.92)}
 .support-card-summary{
   display:flex;
   min-height:80px;
@@ -1447,11 +1524,12 @@ footer img{border:0;background:transparent}
 .support-card-body{padding:1rem 1.15rem 1.2rem}
 .support-card p{line-height:1.7}
 .support-card-body>p+p,.support-tip p+p,.support-faq-body p+p{margin-top:.6rem}
-.support-icon{display:grid;flex:0 0 38px;place-items:center;width:38px;height:38px;margin:0;border-radius:50%;background:#f9e1e8;color:#a45e72;font-size:1.2rem}
+.support-icon{display:block;flex:0 0 48px;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:0;background:transparent;object-fit:contain;box-shadow:none;filter:drop-shadow(0 3px 3px rgba(83,60,52,.12))}
 .support-lead{color:#a45e72;font-weight:700}
 .support-list{display:grid;gap:.55rem;padding-left:1.2rem}
 .support-list li{padding:.65rem .75rem;border-radius:12px;background:#fff4f0;line-height:1.55}
 .support-tip{margin-top:1rem;padding:1rem;border:1px dashed #d9a6b4;border-radius:16px;background:#fff8ed}
+.support-after-tip{margin-top:1rem}
 .support-tip ol{padding-left:1.25rem;line-height:1.8}
 .support-tip p{margin-bottom:0}
 .support-faq{padding:0;border-top:1px dashed rgba(189,113,133,.35)}
@@ -1477,6 +1555,10 @@ footer img{border:0;background:transparent}
 @media(max-width:700px){
   .support-grid{grid-template-columns:1fr}
   .support-sticker{top:9px;right:8px;width:44px}
+  .support-decor-cake{right:2%;bottom:12px;width:46px}
+  .support-decor-bunny{top:54px;left:-6px;width:50px}
+  .support-decor-candy{top:32%;left:-8px;width:38px}
+  .support-icon{flex-basis:42px;width:42px;height:42px}
   .support-kicker{
     display:flex;
     max-width:calc(100% - 5.5rem);
